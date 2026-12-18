@@ -198,10 +198,21 @@ export type QuartzComponent = ((props: QuartzComponentProps) => unknown) & {
   css?: string | string[] | undefined;
   beforeDOMLoaded?: string | string[] | undefined;
   afterDOMLoaded?: string | string[] | undefined;
+  /**
+   * Icons the component draws, by name → the drawing: the children of its `<svg>` (paths,
+   * shapes, groups), without the `<title>`. The component still renders each icon inline, as
+   * `<svg data-icon="<name>" …>`, with that drawing.
+   *
+   * Quartz 5.6 and later put these drawings in one shared, cached `static/icons-<hash>.svg` and
+   * replace the drawing of each `<svg data-icon>` in a page with a `<use>` of it; the `<svg>`
+   * keeps its attributes and `<title>`. Older versions ignore both, so the icon stays inline.
+   * Names are global: prefix them with the plugin's name.
+   */
+  icons?: Record<string, unknown>;
 };
 
 export type QuartzComponentConstructor<
-  Options extends object | undefined = undefined,
+  Options extends object | undefined = undefined
 > = (opts?: Options) => QuartzComponent;
 
 export type StringResource = string | string[];
@@ -212,7 +223,7 @@ export type StringResource = string | string[];
 
 type OptionType = object | undefined;
 type ExternalResourcesFn = (
-  ctx: BuildCtx,
+  ctx: BuildCtx
 ) => Partial<StaticResources> | undefined;
 
 export type { ExternalResourcesFn };
@@ -225,7 +236,7 @@ export interface PluginTypes {
 }
 
 export type QuartzTransformerPlugin<Options extends OptionType = undefined> = (
-  opts?: Options,
+  opts?: Options
 ) => QuartzTransformerPluginInstance;
 
 /**
@@ -234,7 +245,7 @@ export type QuartzTransformerPlugin<Options extends OptionType = undefined> = (
  * its manifest; Quartz can't infer it from an async factory.
  */
 export type QuartzAsyncTransformerPlugin<
-  Options extends OptionType = undefined,
+  Options extends OptionType = undefined
 > = (opts?: Options) => Promise<QuartzTransformerPluginInstance>;
 
 /**
@@ -266,7 +277,7 @@ export type QuartzTransformerPluginInstance = PluginHooks & {
    */
   virtualPageHtmlPlugins?: (
     ctx: BuildCtx,
-    content: ProcessedContent[],
+    content: ProcessedContent[]
   ) => PluggableList;
   /**
    * Transforms of a page's content tree when the page is rendered, when the content of other
@@ -287,7 +298,7 @@ export interface RenderTransforms {
 }
 
 export type QuartzFilterPlugin<Options extends OptionType = undefined> = (
-  opts?: Options,
+  opts?: Options
 ) => QuartzFilterPluginInstance;
 
 /**
@@ -296,7 +307,7 @@ export type QuartzFilterPlugin<Options extends OptionType = undefined> = (
  * its manifest; Quartz can't infer it from an async factory.
  */
 export type QuartzAsyncFilterPlugin<Options extends OptionType = undefined> = (
-  opts?: Options,
+  opts?: Options
 ) => Promise<QuartzFilterPluginInstance>;
 
 export type QuartzFilterPluginInstance = PluginHooks & {
@@ -311,7 +322,7 @@ export type ChangeEvent = {
 };
 
 export type QuartzEmitterPlugin<Options extends OptionType = undefined> = (
-  opts?: Options,
+  opts?: Options
 ) => QuartzEmitterPluginInstance;
 
 /**
@@ -320,7 +331,7 @@ export type QuartzEmitterPlugin<Options extends OptionType = undefined> = (
  * its manifest; Quartz can't infer it from an async factory.
  */
 export type QuartzAsyncEmitterPlugin<Options extends OptionType = undefined> = (
-  opts?: Options,
+  opts?: Options
 ) => Promise<QuartzEmitterPluginInstance>;
 
 export type QuartzEmitterPluginInstance = PluginHooks & {
@@ -328,13 +339,13 @@ export type QuartzEmitterPluginInstance = PluginHooks & {
   emit: (
     ctx: BuildCtx,
     content: ProcessedContent[],
-    resources: StaticResources,
+    resources: StaticResources
   ) => Promise<FilePath[]> | AsyncGenerator<FilePath>;
   partialEmit?: (
     ctx: BuildCtx,
     content: ProcessedContent[],
     resources: StaticResources,
-    changeEvents: ChangeEvent[],
+    changeEvents: ChangeEvent[]
   ) => Promise<FilePath[]> | AsyncGenerator<FilePath> | null;
   getQuartzComponents?: (ctx: BuildCtx) => QuartzComponent[];
   externalResources?: ExternalResourcesFn;
@@ -382,7 +393,7 @@ export type PageGenerator = (args: {
 export type TreeTransform = (
   root: HtmlRoot,
   slug: FullSlug,
-  componentData: QuartzComponentProps,
+  componentData: QuartzComponentProps
 ) => void;
 
 /**
@@ -394,7 +405,7 @@ export type TreeTransform = (
  * and layout reference for rendering.
  */
 export type QuartzPageTypePlugin<Options extends OptionType = undefined> = (
-  opts?: Options,
+  opts?: Options
 ) => QuartzPageTypePluginInstance;
 
 /**
@@ -495,7 +506,12 @@ export type EventHandler = (event: Event) => void;
 export type CleanupFunction = () => void;
 
 export type ClassValue =
-  string | number | boolean | undefined | null | ClassValue[];
+  | string
+  | number
+  | boolean
+  | undefined
+  | null
+  | ClassValue[];
 
 // ============================================================================
 // Content Index Types - Data shape for contentIndex.json
