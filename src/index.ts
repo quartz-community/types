@@ -487,6 +487,15 @@ export type SidebarMode = "fit" | "scroll" | "static";
  * The `render` function returns `unknown` to avoid coupling to a specific
  * JSX runtime (Preact, React, etc.). Quartz core casts this to JSX.Element.
  */
+/** The layout slots a page frame can render (the page body itself is always rendered). */
+export type PageFrameSlot =
+  | "header"
+  | "beforeBody"
+  | "left"
+  | "right"
+  | "afterBody"
+  | "footer";
+
 export interface PageFrame {
   /** Unique name for this frame (e.g. "default", "full-width", "canvas") */
   name: string;
@@ -494,6 +503,13 @@ export interface PageFrame {
   render: (props: PageFrameProps) => unknown;
   /** Optional CSS string to include when this frame is active */
   css?: string;
+  /**
+   * The layout slots this frame renders, e.g. `["left"]` for a full-screen frame with a sidebar.
+   * Quartz's layout report (`quartz build --verbose`, 5.6+) lists the other slots as not rendered
+   * on the page types that use this frame, with the components placed in them; without it, the
+   * report says the frame doesn't declare its slots. It doesn't change how the frame renders.
+   */
+  slots?: readonly PageFrameSlot[];
 }
 
 export type HTMLAttributes = Record<
