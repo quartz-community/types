@@ -1,5 +1,11 @@
 # @quartz-community/types
 
+## 1.8.0
+
+### Minor Changes
+
+- a05baa9: Browser globals for Quartz 5.6: the `popover` event (`CustomEvent<{ element: HTMLElement }>`, fired when a popover preview is added) and `window.quartzOffline`. Scripts can listen with `document.addEventListener("popover", (e) => setUp(e.detail.element))` without casting.
+
 ## 1.7.0
 
 ### Minor Changes
